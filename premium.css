@@ -1,0 +1,77 @@
+/* REDDIT PREMIUM UI ENABLER - MASTER STYLESHEET
+   Targets: Colors, Typography, Post Cards, and Muted Flairs
+*/
+
+/* 1. THE GLOBAL DESIGN SYSTEM: Overwriting Reddit's Core Variables */
+:root, :host, html, body {
+    /* Backgrounds: Deep Charcoal/Black */
+    --color-neutral-background: #0B0C10 !important;
+    --color-neutral-background-hover: #16181D !important;
+    --color-neutral-background-selected: #1A1C23 !important;
+    --color-global-nav-background: #0B0C10 !important;
+
+    /* Accents: TurboStream Gold */
+    --color-brand-primary: #d4af37 !important;
+    --color-brand-primary-hover: #f1c40f !important;
+    --color-button-primary-background: #d4af37 !important;
+    --color-button-primary-text: #000000 !important;
+    
+    /* Typography Setup */
+    --font-sans: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    background-color: #0B0C10 !important;
+}
+
+/* 2. UNIVERSAL TYPOGRAPHY: Forcing a clean, modern sans-serif */
+* {
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 3. REFINED GLASSMORPHISM: Elevating Post Cards */
+shreddit-post {
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    margin-bottom: 16px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Hover Effect for Posts */
+shreddit-post:hover {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: rgba(212, 175, 55, 0.4) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4) !important;
+}
+
+/* 4. MUTE THE SKITTLES: Converting colorful flairs to monochrome */
+shreddit-post-flair, flair-badge, [slot="post-flair"] a, .badge {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 1px solid #33363D !important;
+    color: #878A8C !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    font-size: 10px !important;
+    padding: 4px 10px !important;
+    border-radius: 20px !important;
+    box-shadow: none !important;
+}
+
+/* 5. SIDEBAR & NAVIGATION: Gold Highlights */
+[role="navigation"] a:hover, 
+[role="navigation"] button:hover {
+    color: #d4af37 !important;
+    background: rgba(212, 175, 55, 0.05) !important;
+}
+
+/* 6. CLUTTER FALLBACK: Ensuring deleted items stay invisible */
+[noun="games_on_reddit"], 
+[aria-label="Ask"], 
+shreddit-ad-post {
+    display: none !important;
+    visibility: hidden !important;
+}

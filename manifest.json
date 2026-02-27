@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit Premium UI Enabler",
+  "version": "1.0",
+  "description": "Client-side ad blocker and premium theme injector for Reddit.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.reddit.com/*",
+    "http://127.0.0.1:5000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.reddit.com/*"],
+      "css": ["premium.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
